@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcfold</title>
+<meta name="description" content="Arcfold 是一套面向个人的 Agent 后台学习架构，让 AI 在与你共事的过程中，持续改进与你合作的方式。">
+<meta property="og:title" content="Arcfold">
+<meta property="og:description" content="让 AI 在与你共事的过程中，持续改进与你合作的方式。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121513);--ink:light-dark(#17201c,#eef2ef);--soft:light-dark(#5d6762,#9ba6a0);--line:light-dark(#e2e6e4,#2a302c);--green:light-dark(#2f7257,#7dbb9f);--here:light-dark(#edf5f1,#1c2a23)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:auto;padding-inline:24px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--soft)}
+a:hover{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:4px}
+header{display:flex;justify-content:space-between;align-items:center;height:80px}
+header a{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.logo{font-weight:600;font-size:18px}
+.logo svg{width:22px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.4;font-weight:600}
+h3{font-size:18px;line-height:1.65;font-weight:600}
+.nb{display:inline-block}
+.soft{color:var(--soft)}
+.hero{padding-block:clamp(56px,10vw,120px) clamp(48px,7vw,80px)}
+.hero p{max-width:35em;margin-top:28px;font-size:18px}
+.hero .soft{margin-top:6px;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+.links .go{background:var(--ink);color:var(--bg);text-decoration:none;padding:0 22px;border-radius:22px}
+.links .go:hover{background:var(--green);color:var(--bg)}
+section{padding-block:clamp(64px,10vw,120px);border-top:1px solid var(--line)}
+section>.lead{max-width:36em;margin-top:16px;color:var(--soft)}
+figure{margin:0 0 clamp(64px,10vw,120px)}
+figcaption{margin-top:14px;font-size:14px;color:var(--soft)}
+.app{color-scheme:dark;background:#1f1e1b;color:#eceae4;border-radius:14px;padding:clamp(18px,4vw,44px);box-shadow:0 24px 60px -32px #0008;border:1px solid #38362f}
+.say{max-width:32em;margin-left:auto;width:fit-content;background:#33322d;border-radius:14px;padding:12px 18px}
+.reply{max-width:34em;margin:24px 0 36px}
+details{background:#2c2c28;border:1px solid #3a3a34;border-radius:12px;font-size:15px}
+summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 18px}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:600;flex:none}
+summary span{color:#aaa79d;flex:1}
+summary::after{content:"";width:7px;height:7px;border:solid #aaa79d;border-width:0 1.5px 1.5px 0;rotate:45deg;translate:0 -2px;flex:none}
+details[open] summary::after{rotate:225deg;translate:0 2px}
+details ul{list-style:none;margin:0;padding:0 10px 10px}
+details li{padding:7px 10px;padding-left:calc(10px + var(--d)*clamp(12px,3vw,24px));display:flex;gap:10px;color:#c9c6bc}
+details li::before{content:"";width:8px;height:8px;border-radius:2px;background:#5f9a80;flex:none;margin-top:9px}
+details li:last-child{background:#23332b;color:#fff;border-radius:8px}
+.box{margin-top:10px;border:1px solid #3a3a34;border-radius:14px;padding:14px 18px;color:#96938a;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:48px 0 0;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--ink);padding-top:18px}
+.steps li:nth-child(2){border-color:var(--green)}
+.steps p{margin-top:10px}
+.note{margin-top:36px;font-size:14px;color:var(--soft)}
+.qa{margin-top:56px}
+.qa div{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);gap:12px 40px;padding-block:30px;border-top:1px solid var(--line)}
+.qa span{color:var(--green)}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.now p{margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:36px 56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;font-size:15px}
+footer a{display:inline-block;padding-block:8px}
+@media(max-width:700px){.steps,.now{grid-template-columns:1fr;gap:32px}.qa div{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25a11 11 0 0 1 22 0M11 25a5 5 0 0 1 10 0"/></svg>Arcfold</a>
+  <a href="https://github.com/murmurwang/arcfold-dsh-public">GitHub</a>
+</header>
+<main id="top">
+<div class="hero">
+  <h1><span class="nb">像往常一样工作，</span><span class="nb">AI 在后台学习。</span></h1>
+  <p>Arcfold 是一套面向个人的 Agent 后台学习架构，让 AI 在与你共事的过程中，持续改进与你合作的方式。</p>
+  <p class="soft">目前以 DeepSeek DSH Desktop 插件的形式提供。</p>
+  <div class="links"><a class="go" href="https://github.com/murmurwang/arcfold-dsh-public/releases/latest">获取插件</a><a href="#design">设计思路</a></div>
+</div>
+
+<figure>
+  <div class="app">
+    <p class="say">这个例子不用。模型凭常识也能答对，看不出合作经验的贡献。</p>
+    <p class="reply">好，我换一个需要了解你过去的取舍才能判断的例子。</p>
+    <details open>
+      <summary><b>目标</b><span>为文章挑选例子</span></summary>
+      <ul>
+        <li style="--d:0">我</li>
+        <li style="--d:1">完成 Arcfold 作品集</li>
+        <li style="--d:2">撰写深度文章</li>
+        <li style="--d:3">为文章挑选例子</li>
+      </ul>
+    </details>
+    <div class="box">发消息或创建任务</div>
+  </div>
+  <figcaption>输入框上方的目标栏，把眼前的工作放在更长远的目标下理解。界面按产品重绘，对话为示例。</figcaption>
+</figure>
+
+<section>
+  <h2>一次合作，留给下一次</h2>
+  <ol class="steps">
+    <li><h3>你在改文章</h3><p class="soft">你否决了一个例子，因为模型凭常识也能答对。</p></li>
+    <li><h3>Arcfold 在后台学习</h3><p class="soft">它记下的是背后的判断依据：要证明合作经验的价值，就得区分模型原有的能力与经验带来的增益。</p></li>
+    <li><h3>后来你在选实验题</h3><p class="soft">没有人提醒，AI 也会先看模型不了解你时怎样作答，再判断这道题合不合适。</p></li>
+  </ol>
+  <p class="note">这是说明设计目标的示例，不是产品运行记录。</p>
+</section>
+
+<section id="design">
+  <h2>如何让 AI 从与你共事的经历中，<span class="nb">自主学习如何更好地与你合作？</span></h2>
+  <div class="qa">
+    <div><span>学习的方向</span><h3>未来的任务难以预知，AI 如何知道什么值得学习？</h3><p class="soft">具体工作各不相同，围绕的目标却具有一定的连续性，AI 可以围绕这些目标积累经验。</p></div>
+    <div><span>经验的迁移</span><h3>人的目标多样，所处的情境各异，AI 如何利用过去的经验解决新的问题？</h3><p class="soft">具体做法因情境而异，背后的判断依据却可能相通，AI 可以据此推导适合新情境的做法。</p></div>
+    <div><span>认识的形成</span><h3>同一个选择可能有多种合理的解释，AI 如何从具体经历中识别真正影响判断的因素？</h3><p class="soft">不同情境下的经历可以相互参照，AI 可以通过比较其中的异同，逐渐理解判断依据及其适用条件。</p></div>
+    <div><span>认识的发展</span><h3>人和事物本身也在不断变化，AI 如何使已有的认识持续有效？</h3><p class="soft">AI 可以在后续合作中主动寻找新的证据，检验、修正和深化已有的认识。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>目前做到哪一步</h2>
+  <div class="now">
+    <div><h3>已经能用</h3><p class="soft">目标栏显示当前目标，每轮对话自动归到所属目标，你可以随时纠正。后台从日常对话中学习，学到的内容从下一轮起使用。</p></div>
+    <div><h3>还在验证</h3><p class="soft">这些学习在长期使用中是否真的改善合作，目前还没有结论。对照实验正在进行，结果会发布在这里。</p></div>
+  </div>
+</section>
+</main>
+<footer><span class="soft">由 Murphy 设计和开发，MIT 许可证开源</span><a href="https://github.com/murmurwang">github.com/murmurwang</a></footer>
+</div>
+</body>
+</html>
