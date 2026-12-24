@@ -109,3 +109,14 @@ thead th{background:var(--here);font-weight:600}
 #essay strong{font-weight:600}
 #essay pre{overflow-x:auto;background:var(--here);padding:18px 14px;border-radius:6px;font:15px/1.8 Menlo,monospace}
 @media(max-width:700px){#essay{font-size:16px}#essay pre{font-size:13px}}
+.footlinks{align-items:center}
+.contact,#contact button{font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:0}
+.contact:hover,.contact:focus-visible{text-decoration:underline;color:var(--green)}
+#contact{width:min(344px,92vw);padding:20px 24px 22px;border:none;border-radius:16px;color:var(--ink);background:var(--bg);text-align:center;font-size:15px}
+#contact::backdrop{background:rgba(10,18,14,.48)}
+#contact form{display:flex;align-items:center;justify-content:space-between}
+#contact h2{font-size:20px}
+#contact button{font-size:25px;line-height:36px;width:36px;color:var(--soft)}
+#contact p{margin:14px 0 10px;color:var(--soft)}
+#contact img{width:min(258px,100%);height:auto;margin:auto;border-radius:8px}
+#contact a{display:inline-block;font-size:18px;margin-top:16px;color:var(--green);font-weight:500}
