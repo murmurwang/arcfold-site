@@ -1,0 +1,111 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121513);--ink:light-dark(#17201c,#eef2ef);--soft:light-dark(#5d6762,#9ba6a0);--line:light-dark(#e2e6e4,#2a302c);--green:light-dark(#2f7257,#7dbb9f);--here:light-dark(#edf5f1,#1c2a23)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:auto;padding-inline:24px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--soft)}
+a:hover{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:4px}
+header a{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.logo{font-weight:600;font-size:18px}
+.logo svg{width:22px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.4;font-weight:600}
+h3{font-size:18px;line-height:1.65;font-weight:600}
+.nb{display:inline-block}
+.soft{color:var(--soft)}
+.hero{padding-block:clamp(56px,10vw,120px) clamp(48px,7vw,80px)}
+.hero p{max-width:35em;margin-top:28px;font-size:18px}
+.hero .soft{margin-top:6px;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:32px}
+.links a{min-height:44px;display:inline-flex;align-items:center}
+.links .go{background:var(--ink);color:var(--bg);text-decoration:none;padding:0 22px;border-radius:22px}
+.links .go:hover{background:var(--green);color:var(--bg)}
+nav{display:flex;gap:12px 26px;flex-wrap:wrap}
+nav a{font-size:15px;text-decoration:none}
+nav a[aria-current],small{color:var(--green)}
+.hero h1 span{display:inline-block}
+.hero{padding-block:clamp(52px,7vw,92px)}
+section{padding-block:clamp(50px,6vw,78px);border-top:1px solid var(--line);scroll-margin-top:80px}
+section p{max-width:42em;font-size:18px;margin-top:18px;line-height:1.9}
+figure{margin:34px 0 0}
+figure a{cursor:zoom-in;display:block}
+img{width:100%;height:auto;display:block;border-radius:12px;outline:1px solid var(--line)}
+.note{font-size:14px;color:var(--soft);margin-top:14px;max-width:none}
+
+.lead{max-width:36em;font-size:22px;line-height:1.6}
+.intro{padding:54px 0 40px}
+.intro nav{margin-top:28px}
+.intro a{color:var(--green);padding:4px 0}
+small{display:inline-block;font-size:.62em;margin-right:18px;vertical-align:.15em;font-weight:500}
+.arch figure+p:not(.note),.note+p{margin-top:36px}
+@media(max-width:700px){
+.wrap{padding-inline:18px}
+.hero p,section p{font-size:16px}.hero .soft{font-size:14px}
+h1{font-size:clamp(27px,7.8vw,36px)}h2{font-size:24px;text-wrap:balance}
+.lead{font-size:18px}.note{font-size:13px}
+.intro{padding:36px 0 30px}.intro nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+figure{margin-top:24px}img{border-radius:7px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.links .go{background:var(--green);font-weight:600;font-size:17px;padding:0 24px;min-height:50px;border-radius:26px}
+.links .go:hover{background:var(--ink)}
+.arch #overview figure+p{margin-top:36px}
+@media(max-width:760px){
+ .links{gap:16px}.links .go{font-size:16px;padding:0 18px}
+}
+header{position:sticky;top:0;z-index:3;background:var(--bg);height:78px;box-shadow:0 1px var(--line);display:flex;align-items:center;gap:26px}
+header .logo{font-size:20px}
+header nav{margin:auto;gap:clamp(18px,2.8vw,42px);flex-wrap:nowrap;height:100%}
+header nav a{font-size:17px;font-weight:550;position:relative}
+header nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green)}
+.github,.lang{font-size:14px}
+.lang{display:flex;align-items:center;gap:8px;color:var(--soft)}
+.lang [aria-current]{font-weight:700;color:var(--green)}
+.lang span{opacity:.55}
+.status{margin-top:16px;font-size:16px}
+html[lang=en] header nav{gap:22px}
+html[lang=en] header nav a{font-size:16px}
+@media(max-width:850px){
+ header{height:99px;display:grid;grid-template-columns:1fr auto auto;grid-template-rows:49px 50px;gap:0 20px}
+ header .logo{font-size:18px;gap:6px}
+ header nav{grid-column:1/-1;grid-row:2;margin:0;justify-content:space-between;gap:0}
+ html[lang=en] header nav{gap:0}
+ header nav a{font-size:16px}
+ html[lang=en] header nav a{font-size:clamp(12px,3.5vw,16px)}
+ section{scroll-margin-top:100px}
+}
+@media(max-width:500px){
+ .hero{padding-block:40px}
+ html[lang=en] .links .go{padding-inline:14px;font-size:15px}
+}
+.status{color:var(--green)}
+main p a{color:var(--green);text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.22em}
+main p a:hover{color:var(--ink);text-decoration-thickness:2px}
+.index #architecture p a{font-weight:600;white-space:nowrap}
+#research p:last-of-type{font-size:16px;color:var(--soft)}
+#research p:last-of-type strong{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:20px 0 28px;font-size:13px;line-height:1.65;color:light-dark(#69736e,#929d97)}
+.footlinks{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.footlinks a{text-decoration:none}
+.footlinks a:hover{text-decoration:underline}
+.intro p:not(.status){margin-top:18px;font-size:18px;max-width:40em}
+.intro>a{display:inline-block;margin-top:16px;color:var(--green)}
+table{width:100%;max-width:756px;border-collapse:collapse;margin:32px 0 16px}
+th,td{text-align:left;padding:14px 8px;border-bottom:1px solid var(--line);font-weight:400}
+thead th{background:var(--here);font-weight:600}
+@media(max-width:550px){
+ table{font-size:14px}
+ th,td{padding:12px 4px}
+}
+#essay{margin:auto;max-width:740px;padding:clamp(36px,6vw,76px) 0;font-size:18px;line-height:1.95}
+#essay h1{font-size:clamp(27px,4vw,40px);text-wrap:balance;line-height:1.42}
+#essay h2{font-size:clamp(22px,3vw,28px);margin:2.1em 0 .85em}
+#essay h3{font-size:1.12em;margin:1.8em 0 .85em}
+#essay p,#essay ul{margin:1em 0}
+#essay ul{padding-left:1.3em}
+#essay li::marker{color:var(--green)}
+#essay strong{font-weight:600}
+#essay pre{overflow-x:auto;background:var(--here);padding:18px 14px;border-radius:6px;font:15px/1.8 Menlo,monospace}
+@media(max-width:700px){#essay{font-size:16px}#essay pre{font-size:13px}}
