@@ -5,14 +5,48 @@
 <meta property="og:title" content="Arcfold"><meta property="og:description" content="Arcfold 是一套面向个人的 Agent 后台学习架构，让 AI 在与你共事的过程中，持续改进与你合作的方式。"><meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
 <link rel="preload" as="fetch" crossorigin href="architecture.html"><link rel="preload" as="fetch" crossorigin href="research.html"><link rel="preload" as="fetch" crossorigin href="writing.html"><script src="nav.js" defer></script>
-</head><body><div class="wrap"><header>
+<link rel="stylesheet" href="research.css"><link rel="stylesheet" href="portfolio.css"><script src="toc.js" defer></script></head><body><div class="wrap"><header>
 <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25a11 11 0 0 1 22 0M11 25a5 5 0 0 1 10 0"/></svg>Arcfold</a>
-<nav aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="architecture.html">架构</a><a href="research.html">实验</a><a href="writing.html">报告</a></nav><a class="github" href="https://github.com/murmurwang/arcfold-dsh-public">GitHub ↗</a><div class="lang"><a lang="zh-CN" hreflang="zh-CN" href="index.html" aria-current="true">中文</a><span aria-hidden="true">/</span><a lang="en" hreflang="en" href="index.en.html">EN</a></div></header><main class="index"><div class="hero"><h1><span>像往常一样工作，</span><span>AI 在后台学习。</span></h1><p>Arcfold 是一套面向个人的 Agent 后台学习架构，让 AI 在与你共事的过程中，持续改进与你合作的方式。</p><p class="soft">目前以 DeepSeek DSH Desktop 插件的形式提供。</p><div class="links"><a class="go" href="architecture.html">探索系统架构 →</a><a href="https://github.com/murmurwang/arcfold-dsh-public/releases/latest">获取插件 ↗</a></div></div>
-<section id="goals"><h2>知道你在做什么，也知道你为什么做。</h2><p>Arcfold 会判断每轮对话在推进哪项目标，并把这项目标和上级目标下的相关经验交给 AI 参考。展开目标栏，你可以查看和纠正它的判断。</p><figure><a href="assets/home1.png" title="查看原图"><img src="assets/home1.webp" width="1880" height="1240" alt="对话中展开目标栏，查看挑选例子与完成作品集之间的关系"></a></figure><p class="note">三幅界面按测试版二重绘。对话与学习内容节选自同一次合作，目标名称和摘要已简化。</p></section>
-<section id="memory"><h2>记得你做过的选择，也学习你选择的理由。</h2><p>Arcfold 结合你在日常合作中的选择、反馈和工作结果，逐渐理解你看重什么，以及哪些条件会改变你的取舍。你可以在 <a href="architecture.html#goals">Arcfold 面板</a>里查看、确认或修正它的理解。</p><figure><a href="assets/home2.png" title="查看原图"><img src="assets/home2.webp" loading="lazy" decoding="async" width="1880" height="1240" alt="目标树中的理解条目，区分用户说过的话和助手推测的选材标准"></a></figure></section>
-<section id="transfer"><h2>从一件事中学到的，也能用在另一件事上。</h2><p>面对新问题，AI 可以主动联系你们在不同工作中积累的经验，判断哪些理由依然适用，再结合眼前的条件提出新的做法。</p><figure><a href="assets/home3.png" title="查看原图"><img src="assets/home3.webp" loading="lazy" decoding="async" width="1880" height="1240" alt="后续对话里，AI 从文章选例联想到实验选题"></a></figure><p class="note">这次作答时，AI 能看到后台经验、近期对话和笔记。仅凭这段对话，无法判断后台学习贡献了多少。我们用<a href="research.html">对照实验</a>来检验这一点。</p></section>
-<section id="architecture"><h2>一边运用经验，一边发展经验。</h2><p><a href="architecture.html#goals">目标体系</a>让不同工作共享适用的经验。<a href="architecture.html#space">空间建模</a>把分散在不同工作里的选择放在一起比较。<a href="architecture.html#time">时间建模</a>则让 AI 带着后来出现的新事实，回头检验过去的判断。</p><figure><a href="assets/home4.png" title="查看原图"><img src="assets/home4.webp" loading="lazy" decoding="async" width="1880" height="1108" alt="不同工作围绕目标组织，横向比较取舍，随新事实检验认识"></a></figure><p>过去的认识也能指导下一次学习。Arcfold 可以记下哪些疑问会影响今后的判断，持续留意相关线索，再根据新的证据决定哪些认识值得保留、哪些需要修正。</p></section>
-<section id="research"><h2>合作得越久，AI 就越能帮到你吗？</h2><p>同一个模型面对同一项委托，有了过去的合作经验，它能多解决哪些问题？又会不会把过时的要求带进新任务？</p><p>我们让模型分别在没有额外经验和拥有不同阶段经验的条件下独立作答。评审时隐藏分组，依据用户实际提出的要求、做过的选择和后来的工作结果，逐项核对每份回答。</p><p><a href="research.html">一次先导实验</a>　同一项委托，四组共 12 份答卷已封存，其中一组使用重建的历史状态，仅作探索。合作经验是否改善了回答，仍待评审。</p></section></main><footer aria-label="关于作者"><div class="bio"><p>我是 Murphy，一名产品经理。过去半年，我独立设计并开发了 Arcfold，探索 AI 如何通过与具体个人的持续合作，发展自身的合作能力。这个项目源于我在使用 AI 时的一个发现：我们常常在做两份工作。一份是解决自己的问题，另一份是让 AI 更好地解决自己的问题。我想知道，第二份工作有多少可以交给 AI 自己完成。我正在用 Arcfold 研究、设计和改进 Arcfold 本身。</p></div><div class="footlinks"><button type="button" class="contact" aria-haspopup="dialog" onclick="document.getElementById('contact').showModal()">联系 Murphy ↗</button>
+<nav aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="architecture.html">架构</a><a href="research.html">实验</a><a href="writing.html">文章</a></nav><a class="github" href="https://github.com/murmurwang/arcfold-dsh-public">GitHub ↗</a><div class="lang"><a lang="zh-CN" hreflang="zh-CN" href="index.html" aria-current="true">中文</a><span aria-hidden="true">/</span><a lang="en" hreflang="en" href="index.en.html">EN</a></div></header><main class="index">
+<div class="hero">
+<h1><span>像往常一样工作，</span><span>AI 在后台学习。</span></h1>
+<p>Arcfold 是一套面向个人的 Agent 后台学习架构，让 AI 在与你共事的过程中，持续改进与你合作的方式。</p>
+<p class="soft">目前以 DeepSeek DSH Desktop 插件的形式提供。</p>
+<div class="links"><a class="go" href="architecture.html">探索系统架构 →</a><a href="https://github.com/murmurwang/arcfold-dsh-public/releases/latest">获取插件 ↗</a></div>
+</div>
+
+<section id="goals">
+<h2><span>让 AI 把你的意图，</span><span>贯彻到你没交代的细节里。</span></h2>
+<p>事情越复杂，你们一起定下的原则和做出的决定就越多，AI 也越难在执行中一一落实。Arcfold 会判断每一步服务于哪些目标，让 AI 依据相关的共识做出取舍。</p>
+<p class="note">作者想举例说明长期合作怎样改善了 AI 的判断。AI 举的例子是，用户平时喜欢简洁，遇到重要问题时，AI 仍会展开说明。</p>
+<figure><a href="assets/home1.png" title="查看原图"><img src="assets/home1.webp" width="1880" height="1240" alt="作者指出凭常识就能答对的例子没有区分度。展开目标栏，可以看到挑选例子是为了讲清文章的立论。"></a></figure>
+<p class="note">展开输入框上方的目标栏，可以查看和纠正 AI 对当前目标的判断。</p>
+</section>
+
+<section id="memory">
+<h2><span>让 AI 把你们想明白的，</span><span>用到你没想到的地方。</span></h2>
+<p>一起做过这么多事，遇到新问题时，你会期待 AI 能够举一反三。Arcfold 让 AI 从你过去的选择中学习背后的考量，换一件事，也能替你多想一步。</p>
+<figure><a href="assets/home2.png" title="查看原图"><img src="assets/home2.webp" loading="lazy" decoding="async" width="1880" height="1240" alt="Arcfold 记下作者否决例子的理由。AI 进一步推测，当几个方案都合理、需要了解这个人才能取舍时，更容易看出合作经验的价值。"></a></figure>
+<p class="note">在 <a href="architecture.html#goals">Arcfold 面板</a>里，你可以查看 AI 从这次合作中学到了什么，确认或修正它的推断。</p>
+<figure id="transfer"><a href="assets/home3.png" title="查看原图"><img src="assets/home3.webp" loading="lazy" decoding="async" width="1880" height="1240" alt="作者仍在讨论文章里的例子，AI 主动提出，之前设计的实验题如果凭常识就能答对，是否也该重新审查？"></a></figure>
+<p class="note">作者只问了文章里的例子，AI 主动提议用同一标准复查实验题。它当时也能看到近期对话和相关笔记，单凭这次回答还无法判断后台学习贡献了多少。</p>
+<p class="note source">以上三幅界面按测试版二重绘。对话与学习内容节选自同一次合作，目标名称和摘要已简化。</p>
+</section>
+
+<section id="architecture">
+<h2><span>让 AI 用新事实检验旧经验，</span><span>跟上你的变化。</span></h2>
+<p>AI 对你的理解，准确不等于完整，当下成立不等于始终适用。Arcfold 在形成判断时保留疑问，在后续合作中订阅新证据，不断检验和深化对你的理解。</p>
+<figure><a href="assets/home4.png" title="查看原图"><img src="assets/home4.webp" loading="lazy" decoding="async" width="1880" height="1108" alt="Arcfold 围绕共同目标比较不同工作中的取舍，结合后来的事实检验原先的判断，把更新后的认识交给 AI 参考。"></a></figure>
+<p class="note">Arcfold 会<a href="architecture.html#space">比较不同工作中的取舍</a>，也会<a href="architecture.html#time">用新的反馈和工作结果检验过去的理解</a>。下次合作时，AI 可以参考更新后的判断。</p>
+</section>
+
+<nav class="guide" id="research" aria-label="进一步了解 Arcfold">
+<a href="architecture.html">系统架构 →<span>AI 怎样从合作中学习</span></a>
+<a href="research.html">对照实验 →<span>过去的经验帮上忙了吗</span></a>
+<a href="writing.html">文章 →<span>为什么这样设计</span></a>
+<a href="https://github.com/murmurwang/arcfold-dsh-public/releases/latest">下载插件 ↗<span>在 DSH 里试用</span></a>
+</nav>
+</main><footer aria-label="关于作者"><div class="bio"><p>我是 Murphy，一名产品经理。过去半年，我独立设计并开发了 Arcfold，探索 AI 如何通过与具体个人的持续合作，发展自身的合作能力。这个项目源于我在使用 AI 时的一个发现：我们常常在做两份工作。一份是解决自己的问题，另一份是让 AI 更好地解决自己的问题。我想知道，第二份工作有多少可以交给 AI 自己完成。我正在用 Arcfold 研究、设计和改进 Arcfold 本身。</p></div><div class="footlinks"><button type="button" class="contact" aria-haspopup="dialog" onclick="document.getElementById('contact').showModal()">联系 Murphy ↗</button>
 <dialog id="contact" aria-labelledby="contact-label" closedby="any">
 <form method="dialog"><h2 id="contact-label">联系 Murphy</h2>
 <button aria-label="关闭" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></form>

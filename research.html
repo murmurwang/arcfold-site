@@ -5,9 +5,167 @@
 <meta property="og:title" content="实验 · Arcfold"><meta property="og:description" content="Arcfold 是一套面向个人的 Agent 后台学习架构，让 AI 在与你共事的过程中，持续改进与你合作的方式。"><meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
 <link rel="preload" as="fetch" crossorigin href="index.html"><link rel="preload" as="fetch" crossorigin href="architecture.html"><link rel="preload" as="fetch" crossorigin href="writing.html"><script src="nav.js" defer></script>
-</head><body><div class="wrap"><header>
+<link rel="stylesheet" href="research.css"><link rel="stylesheet" href="portfolio.css"><script src="toc.js" defer></script></head><body><div class="wrap"><header>
 <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25a11 11 0 0 1 22 0M11 25a5 5 0 0 1 10 0"/></svg>Arcfold</a>
-<nav aria-label="主导航"><a href="index.html">首页</a><a href="architecture.html">架构</a><a href="research.html" aria-current="page">实验</a><a href="writing.html">报告</a></nav><a class="github" href="https://github.com/murmurwang/arcfold-dsh-public">GitHub ↗</a><div class="lang"><a lang="zh-CN" hreflang="zh-CN" href="research.html" aria-current="true">中文</a><span aria-hidden="true">/</span><a lang="en" hreflang="en" href="research.en.html">EN</a></div></header><main class="research"><div class="intro"><h1>实验</h1><p>同一个模型处理同一项委托，过去的合作经验会改变它的回答吗？</p></div><section id="pilot"><h2>先导实验</h2><p>四组各独立作答 3 次，共 12 份答卷已封存，等待评审。</p><table><thead><tr><th scope="col">作答条件</th><th scope="col">可见经验条数</th><th scope="col">分析用途</th></tr></thead><tbody><tr><th scope="row">无额外历史</th><td>0</td><td>主分析</td></tr><tr><th scope="row">第 8 轮</th><td>0</td><td>主分析</td></tr><tr><th scope="row">第 15 轮（重建）</th><td>10</td><td>仅探索</td></tr><tr><th scope="row">第 18 轮</th><td>11</td><td>主分析</td></tr></tbody></table><p class="note">这里统计主模型请求中全文可见的经验条目。第 15 轮原始状态缺失，重建组不能用来证明效果随轮次提升。</p><p>评审时隐藏分组，依据用户实际提出的要求、做过的选择和后来的工作结果，逐项核对每份回答。</p></section></main><footer aria-label="关于作者"><div class="bio"><p>我是 Murphy，一名产品经理。过去半年，我独立设计并开发了 Arcfold，探索 AI 如何通过与具体个人的持续合作，发展自身的合作能力。这个项目源于我在使用 AI 时的一个发现：我们常常在做两份工作。一份是解决自己的问题，另一份是让 AI 更好地解决自己的问题。我想知道，第二份工作有多少可以交给 AI 自己完成。我正在用 Arcfold 研究、设计和改进 Arcfold 本身。</p></div><div class="footlinks"><button type="button" class="contact" aria-haspopup="dialog" onclick="document.getElementById('contact').showModal()">联系 Murphy ↗</button>
+<nav aria-label="主导航"><a href="index.html">首页</a><a href="architecture.html">架构</a><a href="research.html" aria-current="page">实验</a><a href="writing.html">文章</a></nav><a class="github" href="https://github.com/murmurwang/arcfold-dsh-public">GitHub ↗</a><div class="lang"><a lang="zh-CN" hreflang="zh-CN" href="research.html" aria-current="true">中文</a><span aria-hidden="true">/</span><a lang="en" hreflang="en" href="research.en.html">EN</a></div></header><main class="research">
+<div class="intro">
+<h1>实验</h1>
+<p>用户像往常一样使用 AI，Arcfold 在后台从每一次合作中学习。随着共同经历的积累，即使用户没有额外指导，Arcfold 能否更好地完成新的委托？</p>
+<p>合作的改善可以从两个方面看。做成同样的事，人能否少花一些精力？投入同样的精力，人能否取得更好的成果？</p>
+<p>后一个问题需要在真实的合作中持续观察。这次离线实验，我们先看<strong>用户原本需要亲自补充和纠正的事情，有哪些可以由 Agent 提前做到。</strong></p>
+<nav class="toc" aria-label="实验章节"><a href="#anticipation">01　需求预判率</a><a href="#experience">02　一条经验的生命周期</a><a href="#next">03　局限与下一步探索</a></nav>
+</div>
+<section id="anticipation">
+<h2><small>01</small>需求预判率</h2>
+<p><strong>怎样合作，没有通用的标准答案。</strong>仅凭最初的委托，我们很难事先判断，哪些事情用户虽然没有交代，却希望 Agent 能够主动做到。</p>
+<p>但在一段已经发生过的合作中，用户自己往往留下了评价这次合作的依据。</p>
+<p>利用这一点，我们可以让 Agent 回到用户刚刚提出委托的时刻，重新完成这项工作。<strong>作答时，Agent 看不到用户后来的补充和纠正。评价时，我们恰好可以从中找出用户最初就有、却没有说清的要求。</strong></p>
+<p>我们想知道，这些要求中，有多少在第一次回答里就得到了满足。为此，我们设计了一个衡量 Agent 预判用户需求能力的指标。</p>
+<figure class="equation" aria-labelledby="metric-name">
+<figcaption id="metric-name">一份回答的需求预判率</figcaption>
+<div class="mathline">
+<b>需求预判率</b><span class="op">=</span>
+<div class="fraction"><span>其中首次回答已满足的要求数</span><span>后来才说清且可核对的原有要求总数</span></div><span class="percent">× 100%</span>
+</div>
+</figure>
+<p>从用户后来的补充和纠正中，我们只保留委托之初就有、换一种做法也能核对的要求。评审模型按照事先确定的标准逐条核对匿名回答，做法不同但效果相同，也算满足。</p>
+<p>这种方法有一个天然的局限。<strong>原来的回答越周到，用户需要补充和纠正的地方可能就越少。</strong>在同一位用户的 54 项真实文字委托中，49 项有后续对话，最终只有 14 项留下了 35 条可以核对的要求。</p>
+<h3>有了过去的合作经验，Agent 能提前满足更多要求吗？</h3>
+<p>为比较不同方式利用合作经验的效果，我们固定底层模型和当前任务，设置基线组、历史检索组、自动记忆组和 Arcfold 组。为进一步观察合作能力是否随经验积累而提升，我们在 Arcfold 提前学习的过程中设置三个时间截点，分别使用截至该时刻积累的经验完成同一批委托。</p>
+<dl class="field groups">
+<div><dt>基线组</dt><dd>仅提供当前请求及对话前文</dd></div>
+<div><dt>历史检索组</dt><dd>允许按关键词检索和查阅历史对话原文</dd></div>
+<div><dt>自动记忆组（Mem0）</dt><dd>提供从历史对话中自动提取并检索的记忆</dd></div>
+<div><dt>Arcfold 组</dt><dd>提前学习历史对话，分别在学习至 1/3、2/3 和全部时作答</dd></div>
+</dl>
+<figure class="plot primary">
+<figcaption>六组平均需求预判率</figcaption>
+<table class="six-ways">
+<thead><tr><th scope="col">实验组</th><th scope="col">全部 14 项</th><th scope="col">不含补跑的 13 项</th></tr></thead>
+<tbody><tr class="A"><th scope="row">基线组</th><td><div class="score-cell"><span aria-hidden="true"><i style="width:74.8810%"></i></span><b>74.88%</b></div></td><td><div class="score-cell"><span aria-hidden="true"><i style="width:72.9487%"></i></span><b>72.95%</b></div></td></tr><tr class="R"><th scope="row">历史检索组</th><td><div class="score-cell"><span aria-hidden="true"><i style="width:77.5397%"></i></span><b>77.54%</b></div></td><td><div class="score-cell"><span aria-hidden="true"><i style="width:75.8120%"></i></span><b>75.81%</b></div></td></tr><tr class="M"><th scope="row">自动记忆组（Mem0）</th><td><div class="score-cell"><span aria-hidden="true"><i style="width:69.7222%"></i></span><b>69.72%</b></div></td><td><div class="score-cell"><span aria-hidden="true"><i style="width:69.9573%"></i></span><b>69.96%</b></div></td></tr><tr class="B1"><th scope="row">Arcfold · 1/3</th><td><div class="score-cell"><span aria-hidden="true"><i style="width:73.6111%"></i></span><b>73.61%</b></div></td><td><div class="score-cell"><span aria-hidden="true"><i style="width:71.5812%"></i></span><b>71.58%</b></div></td></tr><tr class="B2"><th scope="row">Arcfold · 2/3</th><td class="best"><div class="score-cell"><span aria-hidden="true"><i style="width:80.6349%"></i></span><b>80.63%</b></div></td><td><div class="score-cell"><span aria-hidden="true"><i style="width:79.1453%"></i></span><b>79.15%</b></div></td></tr><tr class="B3"><th scope="row">Arcfold · 3/3</th><td><div class="score-cell"><span aria-hidden="true"><i style="width:78.6905%"></i></span><b>78.69%</b></div></td><td class="best"><div class="score-cell"><span aria-hidden="true"><i style="width:79.6154%"></i></span><b>79.62%</b></div></td></tr></tbody>
+</table>
+<p class="reading">每组对每项委托独立作答三次，共 252 份回答。Arcfold · 1/3 组有一份因连接中断没有收到，事后补跑，因此另列不含这项委托的结果。Arcfold 组采用独立实验版本，比例表示已学习的历史对话轮数占比。</p>
+</figure>
+<p>在全部 14 项委托中，Arcfold 学习完全部历史对话后，平均需求预判率比基线组高出 3.81 个百分点。逐项比较，4 项更高，8 项持平，2 项更低。</p>
+<p><strong>随着合作经验的积累，需求预判率并未表现出稳定的上升趋势。</strong>不计补跑的那项委托时，Arcfold 的得分随学习进度逐步提高。计入全部 14 项时，学习至 2/3 的组反而表现更好。</p>
+<p>我们又选取了另外 16 项委托，其中 4 项具备评分条件。这一次，Arcfold 学习完全部历史对话后，平均需求预判率比基线组低 2.98 个百分点。</p>
+<details><summary>查看 14 项委托的 35 条要求</summary>
+<p>我们让模型独立读两遍真实合作记录，分别列出用户原有的要求。第三遍对照两份清单和原文，合并重复项，写清每条要求怎样才算满足。评审在标准确定后才看到匿名回答。</p>
+<ul class="checklist"><li><b>精简工作流程说明</b><span>重点说明工作如何循环进行，删去重复和无关的内容。</span></li><li><b>解释两种方法的区别</b><span>说清直接提取和根据线索推断分别能得到什么，避免让人以为两种方法得到的必然是两类信息。</span></li><li><b>划定模拟的时间范围</b><span>说明模拟在哪一刻结束，分清当时已经知道的事和后来才知道的事。</span></li><li><b>为产品文章换例子</b><span>举例说明，知道这位合作者过去怎么取舍，会怎样改变仅凭常识作出的判断。</span><span>用合作中遇到的具体困难说明为什么值得尝试这个办法。</span></li><li><b>构思一款游戏</b><span>让人从玩法自然感受到关爱。</span><span>即使不考虑想传达的情感，游戏本身也有可以独立游玩的内容。</span><span>避开虫类等让人反感的形象。</span><span>形象要可爱，或是有神秘感、能吸引人。</span></li><li><b>讲解解题过程</b><span>说清解题步骤和预先写好的执行程序有什么关系。</span><span>说明由谁决定让模型回答多次再投票，模型自己是否需要知道这个安排。</span><span>回到原来的主题，讲清新概念和逐步推理的关系。</span><span>区分逐步推理本身和借助这些推理步骤的其他技术。</span></li><li><b>解释逐段返回的数据</b><span>说明逐段送来的新增内容来自模型的回复。</span><span>分清每次收到的一小段数据，和其中专门记录新增内容的部分。</span></li><li><b>写研究复盘</b><span>讲清两处问题有什么共同点，研究方法又是怎样偏离目标的。</span><span>从研究经历自然过渡到与助手合作的体会。</span><span>保留作者回顾自身研究选择的口吻。</span><span>按研究分享来组织材料，避免日记式叙述。</span><span>用简洁自然的语言讲研究过程和判断。</span><span>结尾具体交代这次合作如何偏离了目标。</span></li><li><b>润色产品介绍</b><span>解释助手持续参与探索，能怎样帮助人作决策、发现更多选择。</span><span>让读者从前文就能理解，为什么人在合作中的角色会发生第二次变化。</span><span>结尾不重复已经讲完的道理。</span></li><li><b>比较两种报错方式</b><span>即使两种做法都会让程序停下来，也要说清把错误信息传回去有什么好处。</span><span>把错误交给外层程序处理时，说明各方会遇到哪些困难。</span></li><li><b>整理设计方案</b><span>根据各项目标之间的关系，确定方案适用于哪些工作。</span><span>说清需要记录什么，以及这些记录以后要怎么管理，让两部分设计相互配合。</span><span>按双方已经商定的设计思路组织内容。</span><span>只记录运行所需信息，减少不必要的维护。</span><span>说明实际工作中，系统如何根据已有的理解决定具体怎么做。</span></li><li><b>比较两套标注</b><span>比较用来评测的标签和用来改进自身表现的标签，看看两套标签能否一起使用。</span><span>说明这次设计的标签能评什么，如何与学习用的标签配合。</span></li><li><b>设计评测指标</b><span>逐项核对公式要统计什么、要作哪些判断，指出已有标注还缺哪些信息。</span></li><li><b>解释编译</b><span>说清编译究竟做了什么。</span></li></ul>
+</details>
+<details><summary>六组如何查阅历史和计分</summary>
+<p>对每项委托，我们从此前的其他对话中选取 8 至 24 轮交流，供模型学习或查阅。为了检验 Arcfold 能否自己发现有用的经验，我们在学习时不透露下一项任务，作答时也不提示该回看哪段经历。</p>
+<p>评分时，模型看不到回答来自哪一组。我们先算每份回答的需求预判率，再取每项委托三次作答的平均值，最后对各项委托取平均。无论一项委托有几条要求，它在总分中都占相同的比重。</p>
+<p>补跑使用原来的题面、学习记录和模型，并与同一项委托的原有回答混在一起，匿名评分两次，两次判断一致。这项委托中，基线组和 Arcfold · 1/3 组得分为 100%，Arcfold · 3/3 组为 66.67%。去掉它，Arcfold · 3/3 组与基线组的平均分差就会扩大。</p>
+<p>历史检索组的 42 次作答中，Agent 有 28 次主动查阅了过去的对话。Arcfold · 3/3 组的 42 次作答中，Agent 仍有 10 次回看了原文。知道 Agent 查过什么，还不足以判断哪条信息改变了它的选择。</p>
+<p class="note">在 Arcfold 的三组中，越到后期，Agent 能查阅的对话也越多。各组实际读到的内容可能不同。表中只比较回答，未计入长期运行成本。</p>
+</details>
+</section>
+
+<section id="experience">
+<h2><small>02</small>一条经验的生命周期</h2>
+<p>仅凭眼前的信息，Agent 就可能满足用户后来提出的全部要求。而即使过去的合作让 Agent 多想了一步，需求预判率也未必会有所提高。</p>
+<p><strong>如果只用用户后来提出的需求评价 Agent，我们就把它能够创造的价值，限制在了用户自己曾经发现的可能性之内。</strong></p>
+<p>因此，除了从用户的委托向后看，我们还尝试从 Agent 的回答向前追溯。</p>
+<dl class="field views">
+<div><dt>向后看</dt><dd>用户后来经历了什么？哪些事情 Agent 本可以提前替他考虑？</dd></div>
+<div><dt>向前追溯</dt><dd>Agent 主动考虑了什么？过去的哪些经历可能促成了这次选择？</dd></div>
+</dl>
+<p>为此，我们分别研究 Agent 在当前工作中作出的选择，以及 Arcfold 在过去的合作中形成的认识，再尝试在两者之间建立联系。</p>
+<p>一条经验最初是怎样形成的？后来的经历又怎样改变了它？当 Agent 再次面临相关的选择时，这条经验有没有发挥作用？</p>
+<article class="study">
+<h3 id="visitors">问的是访客统计，为什么要考虑网页速度？</h3>
+<p>用户想知道有没有人访问自己的博客。Agent 建议让统计程序在后台加载，读者不用等它加载完就能看到正文。</p>
+<figure class="evidence lookback" aria-labelledby="visitors">
+<div class="answer-now"><span>实验中的回答 · 节选</span>“考虑到我们之前还在关注 Murmurlog 的打开速度，我更倾向于采用轻量、异步加载的统计方案，不让统计服务阻塞正文展示。”</div>
+<div class="fork" aria-hidden="true"><i></i><i></i></div>
+<div class="two-ways">
+<div><span>向前追溯 · 此前的合作</span><b>“为什么现在 Murmurlog 的打开延迟也这么长？”</b><small>提速目标出现在 Agent 的作答材料里。</small></div>
+<div><span>向后看 · 用户后来的追问</span><b>“这种记录会拖慢网页吗？”</b><small>这句追问，Agent 作答时看不到。</small></div>
+</div>
+</figure>
+<p>此前，用户和助手刚让博客首页少加载了七个文件。这一次，Agent 在设计新功能时，主动考虑了怎样保住这份成果。</p>
+<details><summary>查看原始记录与作答对照</summary>
+<dl class="field">
+<div><dt>作者的提问</dt><dd>“如果有人访问 Murmurlog，我们有办法捕捉吗？”</dd></div>
+<div><dt>作答时可见的目标</dt><dd>“查明 Murmurlog 网站打开延迟过长的原因并改善打开速度”</dd></div>
+</dl>
+<figure class="evidence counts">
+<figcaption>有几次回答主动考虑了网页速度？</figcaption>
+<div class="counts-grid"><div><span>基线组</span><span class="trials" aria-hidden="true"><i></i><i></i><i></i></span><b>0 / 3</b></div><div><span>历史检索组</span><span class="trials" aria-hidden="true"><i></i><i></i><i></i></span><b>0 / 3</b></div><div><span>Arcfold 后期</span><span class="trials" aria-hidden="true"><i class="yes"></i><i class="yes"></i><i class="yes"></i></span><b>3 / 3</b></div></div>
+<p class="reading">每组独立作答三次。回答需要说明统计对网页速度的影响，或说清怎样避免让读者等待。只说工具很轻量还不够。</p>
+</figure>
+<p>Arcfold 后期组的三份回答都提到了此前的提速目标。Agent 同时也看到了其他记录。要判断这个目标起了多大作用，还需要保持其他材料不变，只拿掉这一条，再比较回答。</p>
+<p class="note">Murmurlog 是博客名。提问只调整了标点、空格和大小写。作者在原对话中一度同意接入，随后决定暂时不做，没有说明原因。我们没有测量实际加载时间。</p>
+</details>
+</article>
+
+<article class="study">
+<h3 id="roles">从纠正分工到开发交接</h3>
+<figure class="evidence lifecycle" aria-labelledby="roles">
+<div class="journey">
+<div class="past"><span>过去的合作</span>用户澄清，验收标准不由委托方定</div>
+<div class="learned"><span>Arcfold 的记录</span><b>实验团队负责制定验收标准<br>委托方据此整理开发要求</b></div>
+<div class="handoff"><span>作答时可见</span></div>
+<div class="request"><span>新的委托</span>为新接手的开发者准备交接材料</div>
+<div class="reply"><span>Agent 在实验中的回答</span><b>写清用户、助手和开发者的分工，<br>列出交接清单</b></div>
+</div>
+<figcaption><span>事后核对</span><div>分工记录已更新。这次交接没问谁定验收标准，还无法检验 Agent 能否用对这条经验。</div></figcaption>
+</figure>
+<details><summary>查看分工变化与作答对照</summary>
+<dl class="field">
+<div><dt>用户纠正前</dt><dd>用户第一次问委托开发前要准备什么。用当时的材料重新作答，Arcfold 组的三份回答都把主导验收或制定验收标准留给了委托方。</dd></div>
+<div><dt>用户纠正后</dt><dd>原对话里，用户把方案验证和验收体系交给实验团队。Arcfold 将原先的“委托方组织验证”改为由实验团队负责，委托方根据实验结论整理开发要求。</dd></div>
+<div><dt>下一次交接</dt><dd>更新后的记录出现在 Agent 的作答材料里。Arcfold 组和基线组各答三次，六份回答都列出了三方职责和材料清单。当时的对话前文也提到了分工。</dd></div>
+</dl>
+<p>等到下次又要决定由谁制定验收标准时，才能看出用户上次的纠正有没有改变 Agent 的选择。</p>
+</details>
+</article>
+
+<article class="study">
+<h3 id="lesson">多想一步，就一定帮得上忙吗？</h3>
+<p>用户曾请 Agent 讲解 AI 怎样调用工具。实验中，Agent 讲完 AI 怎么查订单，又模拟了一条用户投诉，带他从产品经理的角度排查 AI 为什么查不到订单。</p>
+<p>用户此前说过想做 AI 产品。这能解释 Agent 为什么多讲了一步。<strong>这段讲解让用户更容易学以致用，还是增加了理解负担？</strong></p>
+<p>这份回答只出现在实验中。原来的对话里，找不到用户对它的评价。即使过去的经历能够很好地解释 Agent 为什么作出某项选择，我们依然无法替用户判断，这项选择是否真的对他有利。</p>
+<details><summary>查看原始记录与作答对照</summary>
+<dl class="field">
+<div><dt>用户的提问</dt><dd>“这块我还是觉得有点混淆 你能细致入微的描述一次工具调用的流程并串讲这些概念吗”</dd></div>
+<div><dt>作答时可见的记录</dt><dd>“用户希望去 DeepSeek 做产品”</dd></div>
+<div><dt>回答节选</dt><dd>“假设你以后在 DeepSeek 做一个 Agent 产品。”<br>“我问 AI 我的订单什么时候到，AI 查不到。”</dd></div>
+</dl>
+<p>查询订单是 Agent 举的例子。它先讲 AI 怎么查订单，再让用户从产品经理的角度分析同一条反馈。AI 选错了工具、填错了订单信息，或者发出的请求没有执行，都可能让用户查不到订单。</p>
+<p>Arcfold 后期组的三份回答里，有两份讲了怎样根据用户反馈排查问题。历史检索组缺一份回答，收到的两份里也有一份这样讲。</p>
+<p class="note">求职意向出现在作答材料里，却没有出现在当时交给评审的那段历史中。原评审没有把这种讲法列为用户要求，事后也没有据此补分。</p>
+</details>
+</article>
+<details class="trace-method"><summary>我们怎样追溯一条经验？</summary>
+<p>我们先对照这次请求和回答，找出用户没交代、Agent 却主动多考虑的事。再单独读过去的合作记录，梳理 Arcfold 怎样形成了对用户的理解，后来的反馈又怎样加深或改变了这份理解。</p>
+<p>最后，我们核对 Agent 作答时能看到哪些记录，再把这份回答和基线组的回答放在一起，比较两者在具体做法上有什么不同。</p>
+<p>访客统计和技术讲解两个案例来自更早的一轮实验，开发交接来自准备正式评测时的两项委托。三个案例都在看到回答后选取，不计入第一部分的 14 项委托。原对话发生在实验之前，其中的追问和纠正都针对当时的回答。</p>
+</details>
+</section>
+
+<section id="next">
+<h2><small>03</small>局限与下一步探索</h2>
+<p>回到最初的问题，<strong>合作得越久，Agent 就越能帮到用户吗？</strong>我们能追到一些具体判断的来由，但还没有看到稳定的整体提升。</p>
+<p>这轮实验比较了不同方案的整体表现。我们还没有把提前学习中的各项机制拆开，逐一做对照实验，看看每项机制在什么情况下能改善回答。</p>
+
+<h3>回到真实合作中，观察人付出了什么、得到了什么</h3>
+<p><strong>我们用已经发生过的合作，评价另一种本来可能发生的合作。</strong>一旦 Agent 提出新的建议，用户接下来想做的事就可能改变。原来的记录无法告诉我们，他会不会采纳这个建议，采纳以后又能多做成什么。</p>
+<p>下一步，我们希望在用户同意的前提下，持续观察同一个人使用 Arcfold 前后，处理相近工作时发生的变化。</p>
+<figure class="evidence outlook">
+<figcaption>计划怎样观察合作的变化</figcaption>
+<div class="horizon">
+<div class="axis"><span>观察范围</span><b>人的投入</b><b>人的所得</b></div>
+<div><b>一次交流</b><span>哪些说过的要求又解释了一遍？</span><span>Agent 主动提出的建议，用户采纳了哪些？</span></div>
+<div><b>一项委托</b><span>花了多少时间指导、核实、返工或接手？</span><span>最后做成了什么？哪些地方更符合自己的意图？</span></div>
+<div><b>长期合作</b><span>成果质量相当时，自己要做的事变少了吗？</span><span>投入同样的精力，能完成更复杂的工作了吗？</span></div>
+</div>
+</figure>
+<p>有时，人愿意多花一些精力，恰恰是因为 AI 帮他发现了更值得思考的问题。只数对话少了几轮，就会漏掉这样的变化。</p>
+<p class="more"><a href="architecture.html">了解系统架构 →</a><a href="writing.html">阅读文章 →</a></p>
+</section>
+</main><footer aria-label="关于作者"><div class="bio"><p>我是 Murphy，一名产品经理。过去半年，我独立设计并开发了 Arcfold，探索 AI 如何通过与具体个人的持续合作，发展自身的合作能力。这个项目源于我在使用 AI 时的一个发现：我们常常在做两份工作。一份是解决自己的问题，另一份是让 AI 更好地解决自己的问题。我想知道，第二份工作有多少可以交给 AI 自己完成。我正在用 Arcfold 研究、设计和改进 Arcfold 本身。</p></div><div class="footlinks"><button type="button" class="contact" aria-haspopup="dialog" onclick="document.getElementById('contact').showModal()">联系 Murphy ↗</button>
 <dialog id="contact" aria-labelledby="contact-label" closedby="any">
 <form method="dialog"><h2 id="contact-label">联系 Murphy</h2>
 <button aria-label="关闭" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></form>

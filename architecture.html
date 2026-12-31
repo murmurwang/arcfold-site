@@ -5,13 +5,94 @@
 <meta property="og:title" content="架构 · Arcfold"><meta property="og:description" content="Arcfold 是一套面向个人的 Agent 后台学习架构，让 AI 在与你共事的过程中，持续改进与你合作的方式。"><meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
 <link rel="preload" as="fetch" crossorigin href="index.html"><link rel="preload" as="fetch" crossorigin href="research.html"><link rel="preload" as="fetch" crossorigin href="writing.html"><script src="nav.js" defer></script>
-</head><body><div class="wrap"><header>
+<link rel="stylesheet" href="research.css"><link rel="stylesheet" href="portfolio.css"><script src="toc.js" defer></script></head><body><div class="wrap"><header>
 <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25a11 11 0 0 1 22 0M11 25a5 5 0 0 1 10 0"/></svg>Arcfold</a>
-<nav aria-label="主导航"><a href="index.html">首页</a><a href="architecture.html" aria-current="page">架构</a><a href="research.html">实验</a><a href="writing.html">报告</a></nav><a class="github" href="https://github.com/murmurwang/arcfold-dsh-public">GitHub ↗</a><div class="lang"><a lang="zh-CN" hreflang="zh-CN" href="architecture.html" aria-current="true">中文</a><span aria-hidden="true">/</span><a lang="en" hreflang="en" href="architecture.en.html">EN</a></div></header><main class="architecture"><div class="intro"><h1>系统架构</h1><nav aria-label="章节"><a href="#overview">01　整体架构</a><a href="#goals">02　目标体系</a><a href="#space">03　空间建模</a><a href="#time">04　时间建模</a></nav></div>
-<section id="overview"><h2><small>01</small>整体系统架构</h2><p>过去的合作经验能够帮助 AI 更好地完成新的任务。但要让这种能力自主发展，Agent 还需要在未来任务尚不可知时，判断什么值得学习，从有限的经历中形成对用户的理解，并使这些理解随合作的深入持续发展。</p><p>Arcfold 将这两类工作分别交给前台与后台。主 Agent 运用经验完成任务，后台则从任务的执行过程和结果中学习。</p><figure><a href="assets/architecture1.png" title="查看原图"><img src="assets/architecture1.webp" width="2880" height="1108" alt="图 01　整体系统架构"></a></figure><p><strong>前台推理</strong>　过去的做法受限于当时的具体情境，背后的判断依据却可能具有更广泛的适用性。Arcfold 按目标提供相关经验，由模型结合当前情境推导具体做法。</p><p><strong>后台建模</strong>　Arcfold 通过目标体系确定学习方向，通过空间建模联系不同工作中的经验，提炼可迁移的判断依据，并通过时间建模追踪尚未解决的问题，依据后续合作中的新证据检验和发展已有认识。</p></section>
-<section id="goals"><h2><small>02</small>目标体系</h2><p class="lead"><strong>Arcfold 根据用户的目标，判断哪些经验值得积累，哪些经验适用于眼前的任务。</strong></p><p>Arcfold 用一棵目标树组织不同层级的目标。选中任一目标，就能查看 AI 围绕它积累的事实、理解和方法。</p><figure><a href="assets/architecture2.png" title="查看原图"><img src="assets/architecture2.webp" loading="lazy" decoding="async" width="2160" height="1140" alt="图 02a　Arcfold 目标树"></a></figure><p class="note">根据测试版二界面与合作记录重绘，目标层级和文字有所简化。</p><p>具体任务难以预知，人的目标却往往具有连续性。这让 AI 有机会提前为尚未出现的任务积累经验。</p><p><strong>指导学习</strong>　后台从当前目标和上级目标分别审视同一次经历，找出影响目标实现的关键取舍。已有依据的判断按适用范围归入相应目标。如果某个问题的答案会改变今后的选择，后台就会持续留意相关线索。</p><p><strong>指导工作</strong>　新任务开始时，主 Agent 沿目标树取得当前目标和上级目标下的相关经验，再结合眼前的条件判断如何运用。其他分支的局部约定不会自动沿用。</p><figure><a href="assets/architecture3.png" title="查看原图"><img src="assets/architecture3.webp" loading="lazy" decoding="async" width="2160" height="800" alt="图 02b　经验在共同目标下积累，供新任务参考"></a></figure></section>
-<section id="space"><h2><small>03</small>空间建模</h2><p class="lead"><strong>Arcfold 比较用户在不同工作中的选择，尝试发现这些选择背后共同的判断依据。</strong></p><p>目标树的不同分支记录了用户在不同情境下的取舍。即使没有新的对话，后台也可以对照这些经历，发现此前忽略的联系。</p><figure><a href="assets/architecture4.png" title="查看原图"><img src="assets/architecture4.webp" loading="lazy" decoding="async" width="2320" height="612" alt="图 03a　AI 什么时候该主动多做一步？"></a></figure><p class="note">前两行节选自用户原话，仅调整标点与空格。第三行概括了测试版二在对话中提出、由 Arcfold 后台保存的待验证推断。</p><p><strong>比较取舍</strong>　同一个选择可能有多种解释。Arcfold 回看不同工作中的备选方案、实际限制和最终结果，比较哪些理由能解释多次选择，哪些只在特定条件下成立。</p><p><strong>提炼判断依据</strong>　不同做法可能出于同样的考虑。提炼出共同的理由及其适用条件，模型就能在双方从未讨论过的情境下推导新的做法。Arcfold 将这类推断与用户明确表达的要求分开记录。</p><figure><a href="assets/architecture5.png" title="查看原图"><img src="assets/architecture5.webp" loading="lazy" decoding="async" width="2160" height="704" alt="图 03b　空间建模｜从不同工作中提炼判断依据"></a></figure></section>
-<section id="time"><h2><small>04</small>时间建模</h2><p class="lead"><strong>Arcfold 在形成判断的同时，也记下哪些疑问值得继续追踪。后来的一次普通选择，就可能让 AI 重新审视过去的理解。</strong></p><p>当前理解可以指导眼前的工作。如果一个疑问的答案会改变今后的选择，Arcfold 就为它建立「订阅」，在后续合作中持续留意相关线索。</p><figure><a href="assets/architecture6.png" title="查看原图"><img src="assets/architecture6.webp" loading="lazy" decoding="async" width="2320" height="1420" alt="图 04a　从未解问题到理解的更新"></a></figure><p class="note">任务一、二摘自真实对话。未解问题据记录改写，任务三和更新后的理解为假设示例。</p><p><strong>广播与匹配</strong>　后台把一次合作中的选择、反馈和执行结果提供给多个订阅，这就是「广播」。匹配时，系统判断这些新事实与哪些未解问题有关。即使用户没有点明在回应哪次讨论，新事实也有机会触发对旧判断的复查。</p><p><strong>复查与更新</strong>　Arcfold 对照前后的条件、选择和结果，辨别是最初理解有误、适用条件不同，还是情况发生了变化。仍然成立的判断继续指导工作，尚未解决的问题则继续追踪。</p><figure><a href="assets/architecture7.png" title="查看原图"><img src="assets/architecture7.webp" loading="lazy" decoding="async" width="2160" height="824" alt="图 04b　时间建模｜广播、订阅与复查"></a></figure></section></main><footer aria-label="关于作者"><div class="bio"><p>我是 Murphy，一名产品经理。过去半年，我独立设计并开发了 Arcfold，探索 AI 如何通过与具体个人的持续合作，发展自身的合作能力。这个项目源于我在使用 AI 时的一个发现：我们常常在做两份工作。一份是解决自己的问题，另一份是让 AI 更好地解决自己的问题。我想知道，第二份工作有多少可以交给 AI 自己完成。我正在用 Arcfold 研究、设计和改进 Arcfold 本身。</p></div><div class="footlinks"><button type="button" class="contact" aria-haspopup="dialog" onclick="document.getElementById('contact').showModal()">联系 Murphy ↗</button>
+<nav aria-label="主导航"><a href="index.html">首页</a><a href="architecture.html" aria-current="page">架构</a><a href="research.html">实验</a><a href="writing.html">文章</a></nav><a class="github" href="https://github.com/murmurwang/arcfold-dsh-public">GitHub ↗</a><div class="lang"><a lang="zh-CN" hreflang="zh-CN" href="architecture.html" aria-current="true">中文</a><span aria-hidden="true">/</span><a lang="en" hreflang="en" href="architecture.en.html">EN</a></div></header><main class="architecture">
+<div class="arc-reader">
+<div class="arc-intro">
+<h1>系统架构</h1>
+<p class="arc-opening">AI 对一个人的理解，既是过去合作的结果，也是下一次合作的起点。</p>
+<p>Arcfold 将工作与学习组织成一个持续的反馈循环。Agent 从用户以往的取舍中自主提炼判断依据，据此推导适合新情境的做法，再从新的经历中检验和深化对用户的理解。</p>
+<p class="note">本文介绍 Arcfold 开发版的设计。部分后台学习机制尚未包含在公开发布的 v0.8.3 中。</p>
+</div>
+
+<section id="overview">
+<h2><span><small>01</small>反馈循环</span><span>前台工作与后台学习相互影响</span></h2>
+<p class="arc-lead"><strong>Agent 学到了什么，会影响它怎样工作。它怎样工作，又会影响它有机会学到什么。</strong></p>
+<p>Arcfold 在后台从每次合作的对话、反馈和执行结果中积累经验，再根据前台正在推进的目标，将相关经验提供给主 Agent。</p>
+<figure class="arc-map" aria-label="前台把对话、反馈和工作结果留给后台学习。后台积累的经验回到前台，参与下一次方案的构思。图中三个机制可跳转到对应章节。">
+<div class="arc-work"><b>前台工作</b><div><span>理解委托</span><i></i><span>构思方案</span><i></i><span>执行任务</span></div></div>
+<div class="arc-flow" aria-hidden="true"><span><i></i>与当前目标有关的经验</span><span><i></i>对话、反馈与工作结果</span></div>
+<div class="arc-learn"><b>后台学习</b>
+<nav aria-label="后台学习的三项设计">
+<a href="#goals"><b><small>02</small>目标树</b><span>什么值得学</span></a>
+<a href="#space"><b><small>03</small>空间建模</b><span>怎样理解一次选择</span></a>
+<a href="#time"><b><small>04</small>时间建模</b><span>往后还要留意什么</span></a>
+</nav></div>
+</figure>
+<p>为了让过去的经验从下一次工作开始时就能发挥作用，Arcfold 选择在两次委托之间提前学习。</p>
+<p>这就带来了一个时间差。前台运用经验时，已经知道要解决什么问题。后台积累经验时，下一项任务往往还没有出现。</p>
+<p class="arc-step"><strong>不知道下次要做什么，怎么判断这次有什么值得学？</strong></p>
+</section>
+
+<section id="goals">
+<h2><span><small>02</small>目标树</span><span>围绕共同的目标积累经验</span></h2>
+<p class="arc-lead"><strong>下一项任务还没有出现，它所服务的目标却可能早已存在。</strong></p>
+<p>人会围绕同一个目标，做许多看似无关的事。<span class="arc-compact">即使不知道下一项任务是什么，Agent 也可以先从已有的经历中学习如何更好地实现这个目标。</span><span class="arc-join">Arcfold 将每项工作与它所服务的目标逐层连接，形成一棵目标树。</span></p>
+<figure class="arc-tree">
+<a href="assets/architecture2.png" title="查看原图"><img src="assets/architecture2.webp" width="2160" height="1140" alt="Arcfold 面板。完成作品集是写项目文章和检验合作经验价值的共同目标。右侧显示该目标下的判断，可以确认、修改或删除。"></a>
+<dl>
+<div><dt>后台学习 · 向上积累</dt><dd>一次取舍中，具体的做法可能只适用于眼前的工作，背后的判断依据却可能对实现更上层的目标同样重要。<span class="arc-compact">后台将两者分别积累在相应的目标下。</span></dd></div>
+<div><dt>前台工作 · 向下继承</dt><dd>当一个目标下有了新的工作，即使双方还没有讨论过这项工作，<span class="arc-compact">主 Agent 也可以从第一轮起，就参考此前积累在上级目标下的经验。</span></dd></div>
+</dl>
+<figcaption class="note">面板根据测试版二重绘，目标层级和摘要已简化。点图放大。</figcaption>
+</figure>
+<figure class="arc-branches" aria-label="后台从子目标 A 的工作中提炼出共享判断依据，积累在共同目标下。新建子目标 B 后，前台从第一轮起就能参考这些依据。局部约定仍留在 A。">
+<div class="arc-root"><b>共同目标</b><span>共享判断依据</span></div>
+<div class="arc-arms"><div>后台学习 · 向上积累</div><div>前台工作 · 向下继承</div></div>
+<div class="arc-children"><div><b>子目标 A</b><span>局部约定</span></div><div><b>新建子目标 B</b><span>首轮即可参考</span></div></div>
+</figure>
+<p>经验放得太低，其他工作就难以从中受益。放得太高，局部的约定又可能限制其他工作的开展。<span class="arc-join">为此，后台会从当前目标逐级向上，分别考察一个问题。</span></p>
+<p class="arc-step"><strong>为了实现这个目标，今后有哪些选择会因为这条经验而不同？</strong></p>
+<p>如果两个层级能够指导的选择完全相同，Arcfold 优先将经验留在更具体的那一层。<span class="arc-join">一条经验在第一次获得时，就可以直接积累到上级目标下，不必等到另一项工作出现。</span></p>
+</section>
+
+<section id="space">
+<h2><span><small>03</small>空间建模</span><span>从不同情境中提炼判断依据</span></h2>
+<p class="arc-lead"><strong>人能够用过去的经验解决从未遇到过的问题。我们希望 Agent 也具备这样的能力。</strong></p>
+<p>不同的工作往往需要不同的做法，背后的判断依据却可能相通。理解了当初为什么这样做，Agent 就有机会根据新的条件，推导出适合当下的做法。</p>
+<p>但同一个选择可以有多种合理的解释。相同的做法可能出于不同的考虑，看似相反的做法也可能源于同一个理由。</p>
+<p>Arcfold 将每个目标视为一个独立积累合作经验的空间。当目标树上出现新的分支，或已有空间中的认识发生变化，后台会利用工作间隙，在共同目标下开展跨空间的比较。</p>
+<p>通过对照不同情境下的选项、限制、取舍和结果，Agent 逐渐分辨哪些因素真正影响了用户的判断，以及这些判断在什么条件下成立。</p>
+<figure><a href="assets/architecture5.png" title="查看空间建模原图"><img src="assets/architecture5.webp" width="2160" height="704" alt="对照两项工作当时的条件与取舍，比较不同选择是否出于相同理由、相似选择是否出于不同原因，推断判断依据及其适用条件。"></a></figure>
+<p class="arc-step"><strong>有时，几种解释都能说通过去的选择，却会让 Agent 在新的情境下做出不同的决定。</strong></p>
+<p>而真正能够区分这些解释的那次经历，可能还没有发生。</p>
+</section>
+
+<section id="time">
+<h2><span><small>04</small>时间建模</span><span>用后来的事实，回答过去的疑问</span></h2>
+<p class="arc-lead"><strong>一项判断可能在一次合作中形成，却在另一次看似无关的合作中得到检验。</strong></p>
+<p>只回看当前工作用到的经验，容易错过这样的机会。而随着经验的积累，每次合作后都重新审视所有的判断，代价又太高。</p>
+<p>怎样让新的经历找到值得重新审视的判断？</p>
+<p class="arc-step"><strong>我们虽然不知道未来会发生什么，却可以提前知道自己还需要弄清楚什么。</strong></p>
+<p>形成判断时，Agent 往往最清楚这项判断还解释不了什么。Arcfold 将两者一同保留下来，让一项认识同时指导工作和学习。</p>
+<dl class="arc-process">
+<div><dt>判断</dt><dd>现有的证据支持怎样的结论？在什么条件下可以据此行动？</dd></div>
+<div><dt>疑问</dt><dd>还有什么尚未弄清楚？不同的答案会影响今后的哪些选择？</dd></div>
+</dl>
+<p>有了这些疑问，Agent 就可以有方向地观察未来的经历。</p>
+<dl class="arc-process">
+<div><dt>订阅</dt><dd>一个值得继续追踪的疑问，本身就可以成为一条订阅。</dd></div>
+<div><dt>广播</dt><dd>每次合作后，后台都会将原始记录中的事实与已有的订阅进行匹配。</dd></div>
+</dl>
+<figure><a href="assets/architecture7.png" title="查看时间建模原图"><img src="assets/architecture7.webp" width="2160" height="824" alt="后台将新事实与过去的问题匹配，复查判断。当前有依据的判断指导后续工作，尚未解决的问题指导后续观察。"></a></figure>
+<p>当初想分清的是两种解释，后来发现的却可能是第三种。因此，订阅只需把问题说清楚，哪些事实有价值，留到它们出现时再判断。</p>
+<p>找到新的线索后，后台会对照前后的处境、取舍和结果，重新审视已有的判断，也可能由此产生新的疑问。</p>
+<p class="arc-step"><strong>目标让 Agent 知道什么值得学，疑问让 Agent 知道什么值得留意。</strong></p>
+<p class="further"><a href="writing.html#approach">为什么要在下一项任务到来之前学习？</a><a href="research.html#anticipation">过去的经验改善了第一次回答吗？</a></p>
+</section>
+</div>
+</main><footer aria-label="关于作者"><div class="bio"><p>我是 Murphy，一名产品经理。过去半年，我独立设计并开发了 Arcfold，探索 AI 如何通过与具体个人的持续合作，发展自身的合作能力。这个项目源于我在使用 AI 时的一个发现：我们常常在做两份工作。一份是解决自己的问题，另一份是让 AI 更好地解决自己的问题。我想知道，第二份工作有多少可以交给 AI 自己完成。我正在用 Arcfold 研究、设计和改进 Arcfold 本身。</p></div><div class="footlinks"><button type="button" class="contact" aria-haspopup="dialog" onclick="document.getElementById('contact').showModal()">联系 Murphy ↗</button>
 <dialog id="contact" aria-labelledby="contact-label" closedby="any">
 <form method="dialog"><h2 id="contact-label">联系 Murphy</h2>
 <button aria-label="关闭" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></form>
