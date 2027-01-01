@@ -116,12 +116,12 @@
 .arc-learn a span {display:block;color:var(--arc-ink);font-size:15px}
 .arc-learn a:hover b,.arc-learn a:focus-visible b {text-decoration:underline}
 .arc-reader .arc-tree {display:grid;grid-template-columns:1.31fr 1fr;align-items:center;gap:0 30px}
-.arc-tree img {border-radius:9px}
+.arc-tree .arc-branches {min-width:0;padding:22px 5%}
 .arc-tree :is(dd,dt),.arc-process {font-size:16px;line-height:1.75;color:var(--arc-ink);text-wrap:pretty;}
 .arc-tree dt,.arc-process dt,.arc-pair h3 {color:var(--green);font-size:17px}
 .arc-tree dl div+div {margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
 .arc-tree dd {margin-top:3px;}
-.arc-tree figcaption{grid-column:1/-1}
+
 .arc-reader .arc-process {margin-top:17px;max-width:830px}
 .arc-process div {display:grid;grid-template-columns:3.6em auto;align-items:baseline;padding:4px 0}
 .arc-process dt {line-height:1.6}
@@ -158,7 +158,6 @@
   .arc-learn a+a {border:0;border-top:1px solid var(--arc-edge)}
   .arc-learn a span,.arc-learn a small {font-size:13px}
   .arc-reader .arc-tree {display:flex;flex-direction:column; align-items:stretch;}
-  .arc-tree figcaption {order:1}
   .arc-tree dl {order:2;margin-top:15px}
   .arc-tree dl div+div {margin-top:10px;padding-top:10px}
   .arc-tree dd,.arc-process {font-size:15px}
@@ -208,7 +207,6 @@
 }
 @media(max-width:810px) {
   .arc-reader .arc-tree {display:flex;flex-direction:column;align-items:stretch}
-  .arc-tree figcaption {order:1}
   .arc-tree dl {order:2;margin-top:15px}
 }
 @media(max-width:600px) {

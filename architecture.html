@@ -31,17 +31,15 @@
 <p class="arc-lead"><strong>下一项任务还没有出现，它所服务的目标却可能早已存在。</strong></p>
 <p>人会围绕同一个目标，做许多看似无关的事。<span class="arc-compact">即使不知道下一项任务是什么，Agent 也可以先从已有的经历中学习如何更好地实现这个目标。</span><span class="arc-join">Arcfold 将每项工作与它所服务的目标逐层连接，形成一棵目标树。</span></p>
 <figure class="arc-tree">
-<a href="assets/architecture2.png" title="查看原图"><img src="assets/architecture2.webp" width="2160" height="1140" alt="Arcfold 面板。完成作品集是写项目文章和检验合作经验价值的共同目标。右侧显示该目标下的判断，可以确认、修改或删除。"></a>
+<div role="img" class="arc-branches" aria-label="后台从子目标 A 的工作中提炼出共享判断依据，积累在共同目标下。新建子目标 B 后，前台从第一轮起就能参考这些依据。局部约定仍留在 A。">
+<div class="arc-root"><b>共同目标</b><span>共享判断依据</span></div>
+<div class="arc-arms"><div>向上积累</div><div>向下继承</div></div>
+<div class="arc-children"><div><b>子目标 A</b><span>局部约定</span></div><div><b>新建子目标 B</b><span>首轮即可参考</span></div></div>
+</div>
 <dl>
 <div><dt>后台学习 · 向上积累</dt><dd>一次取舍中，具体的做法可能只适用于眼前的工作，背后的判断依据却可能对实现更上层的目标同样重要。<span class="arc-compact">后台将两者分别积累在相应的目标下。</span></dd></div>
 <div><dt>前台工作 · 向下继承</dt><dd>当一个目标下有了新的工作，即使双方还没有讨论过这项工作，<span class="arc-compact">主 Agent 也可以从第一轮起，就参考此前积累在上级目标下的经验。</span></dd></div>
 </dl>
-<figcaption class="note">面板根据测试版二重绘，目标层级和摘要已简化。点图放大。</figcaption>
-</figure>
-<figure class="arc-branches" aria-label="后台从子目标 A 的工作中提炼出共享判断依据，积累在共同目标下。新建子目标 B 后，前台从第一轮起就能参考这些依据。局部约定仍留在 A。">
-<div class="arc-root"><b>共同目标</b><span>共享判断依据</span></div>
-<div class="arc-arms"><div>后台学习 · 向上积累</div><div>前台工作 · 向下继承</div></div>
-<div class="arc-children"><div><b>子目标 A</b><span>局部约定</span></div><div><b>新建子目标 B</b><span>首轮即可参考</span></div></div>
 </figure>
 <p>经验放得太低，其他工作就难以从中受益。放得太高，局部的约定又可能限制其他工作的开展。<span class="arc-join">为此，后台会从当前目标逐级向上，分别考察一个问题。</span></p>
 <p class="arc-step"><strong>为了实现这个目标，今后有哪些选择会因为这条经验而不同？</strong></p>
