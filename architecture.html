@@ -20,16 +20,7 @@
 <h2><span><small>01</small>反馈循环</span><span>前台工作与后台学习相互影响</span></h2>
 <p class="arc-lead"><strong>Agent 学到了什么，会影响它怎样工作。它怎样工作，又会影响它有机会学到什么。</strong></p>
 <p>Arcfold 在后台从每次合作的对话、反馈和执行结果中积累经验，再根据前台正在推进的目标，将相关经验提供给主 Agent。</p>
-<figure class="arc-map" aria-label="前台把对话、反馈和工作结果留给后台学习。后台积累的经验回到前台，参与下一次方案的构思。图中三个机制可跳转到对应章节。">
-<div class="arc-work"><b>前台工作</b><div><span>理解委托</span><i></i><span>构思方案</span><i></i><span>执行任务</span></div></div>
-<div class="arc-flow" aria-hidden="true"><span><i></i>与当前目标有关的经验</span><span><i></i>对话、反馈与工作结果</span></div>
-<div class="arc-learn"><b>后台学习</b>
-<nav aria-label="后台学习的三项设计">
-<a href="#goals"><b><small>02</small>目标树</b><span>什么值得学</span></a>
-<a href="#space"><b><small>03</small>空间建模</b><span>怎样理解一次选择</span></a>
-<a href="#time"><b><small>04</small>时间建模</b><span>往后还要留意什么</span></a>
-</nav></div>
-</figure>
+<figure><a href="assets/architecture1.png" title="查看原图"><img src="assets/architecture1.webp" width="2880" height="1108" alt="Arcfold 系统架构总图。前台执行与后台学习通过目标树共享经验。"></a></figure>
 <p>为了让过去的经验从下一次工作开始时就能发挥作用，Arcfold 选择在两次委托之间提前学习。</p>
 <p>这就带来了一个时间差。前台运用经验时，已经知道要解决什么问题。后台积累经验时，下一项任务往往还没有出现。</p>
 <p class="arc-step"><strong>不知道下次要做什么，怎么判断这次有什么值得学？</strong></p>
